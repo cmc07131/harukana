@@ -110,7 +110,7 @@ export const KanaDetailSheet: React.FC<KanaDetailSheetProps> = ({
                     color: 'var(--ink-secondary)',
                   }}
                 >
-                  用手指描寫「{char}」({item.romaji})
+                  筆順教學：「{char}」({item.romaji})
                 </span>
                 <button
                   type="button"
@@ -121,7 +121,12 @@ export const KanaDetailSheet: React.FC<KanaDetailSheetProps> = ({
                   <Volume2 size={14} /> 聽發音
                 </button>
               </div>
-              <KanaCanvas character={char} strokeCount={strokeCount} compact />
+              <KanaCanvas
+                character={char}
+                strokeCount={strokeCount}
+                soundEffects={soundEffects}
+                compact
+              />
             </div>
           ) : (
             <>
@@ -167,14 +172,20 @@ export const KanaDetailSheet: React.FC<KanaDetailSheetProps> = ({
           <button
             type="button"
             className="btn-secondary"
-            style={{ width: '100%', marginBottom: 14 }}
+            style={{
+              width: '100%',
+              marginBottom: 14,
+              background: showWritePad ? 'var(--surface-subtle)' : 'var(--sakura-soft)',
+              color: showWritePad ? 'var(--ink-primary)' : 'var(--sakura-deep)',
+              borderColor: showWritePad ? 'var(--border-hairline)' : 'var(--sakura-border)',
+            }}
             onClick={() => {
               playTapSfx(soundEffects);
               setShowWritePad((v) => !v);
             }}
           >
             <PenTool size={16} />
-            <span>{showWritePad ? '回到假名記憶卡' : '打開手寫練習格'}</span>
+            <span>{showWritePad ? '回到假名記憶卡' : '學怎麼寫（筆順動畫＋跟筆教學）'}</span>
           </button>
 
           <div className="origin-row">

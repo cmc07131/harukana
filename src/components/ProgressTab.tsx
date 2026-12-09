@@ -405,6 +405,17 @@ export const ProgressTab: React.FC<ProgressTabProps> = ({
           </p>
         </div>
       </div>
+
+      <p
+        style={{
+          textAlign: 'center',
+          fontSize: '0.72rem',
+          color: 'var(--ink-muted)',
+          margin: '16px 0 4px',
+        }}
+      >
+        日語發音採用自然人聲語音 · 筆順資料來源 KanjiVG（CC BY-SA 3.0）
+      </p>
     </div>
   );
 };

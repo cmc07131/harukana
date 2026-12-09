@@ -24,6 +24,7 @@ import {
 } from '../data/kanaData';
 import {
   speakJapanese,
+  preloadJapaneseAudio,
   playTapSfx,
   playCorrectSfx,
   playWrongSfx,
@@ -123,7 +124,14 @@ export const LessonModal: React.FC<LessonModalProps> = ({
 
   const progressPct = Math.round((currentStep / totalSteps) * 100);
 
-  // Auto-speak audio on quiz listen step (note: works smoothly when triggered right after button click)
+  // Preload all audio for this row for zero-latency iOS playback
+  useEffect(() => {
+    const chars = items.map((it) => getKanaChar(it, script));
+    const words = items.flatMap((it) => it.words.map((w) => w.kana));
+    preloadJapaneseAudio([...chars, ...words], slowSpeech);
+  }, [items, script, slowSpeech]);
+
+  // Auto-speak audio on quiz listen step
   useEffect(() => {
     if (stage === 'learn' && items[index]) {
       speakJapanese(getKanaChar(items[index], script), slowSpeech);
@@ -369,7 +377,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                         gap: 5,
                       }}
                     >
-                      <PenTool size={14} /> 用手指在田字格描寫看看！
+                      <PenTool size={14} /> 筆順教學・看動畫或跟著圓點寫
                     </div>
                     <div
                       style={{
@@ -397,6 +405,7 @@ export const LessonModal: React.FC<LessonModalProps> = ({
                 <KanaCanvas
                   character={char}
                   strokeCount={strokeCount}
+                  soundEffects={soundEffects}
                   onStrokeComplete={() => setWroteOnce(true)}
                 />
 

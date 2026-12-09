@@ -1174,6 +1174,15 @@ button:focus-visible {
   line-height: 1;
 }
 
+.kana-stroke-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
 .kana-draw-canvas {
   position: relative;
   z-index: 2;
@@ -1182,6 +1191,16 @@ button:focus-visible {
   display: block;
   touch-action: none;
   cursor: crosshair;
+}
+
+.canvas-shake {
+  animation: gentleShake 0.34s ease;
+}
+
+.start-dot-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: petalPulse 1.3s ease-in-out infinite;
 }
 
 .canvas-actions {

@@ -458,8 +458,8 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
               <PenTool size={22} />
             </div>
             <div>
-              <h3>自由手寫本</h3>
-              <p>打開田字格字帖，隨心練習每個假名的手寫筆感。</p>
+              <h3>寫字教室</h3>
+              <p>標準筆順動畫、一步步跟筆描寫與默寫測驗，教你寫出漂亮假名！</p>
             </div>
           </button>
         </div>
@@ -753,7 +753,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
     );
   }
 
-  // GAME: FREEHAND SKETCHPAD
+  // GAME: WRITING CLASSROOM (筆順教學教室)
   const currentWriteItem = pool[writeIndex % pool.length];
   const currentChar = getKanaChar(currentWriteItem, script);
   const currentStrokes =
@@ -764,11 +764,48 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
   return (
     <div>
       {renderGameHeader(
-        '自由手寫本',
+        '寫字教室・筆順教學',
         <span className="stage-badge">
           {(writeIndex % pool.length) + 1} / {pool.length}
         </span>
       )}
+
+      {/* Quick character selector strip */}
+      <div
+        className="chip-scroll"
+        style={{
+          marginBottom: 12,
+          flexWrap: 'nowrap',
+          overflowX: 'auto',
+          paddingBottom: 4,
+          WebkitOverflowScrolling: 'touch',
+        }}
+      >
+        {pool.map((item, idx) => {
+          const active = idx === writeIndex % pool.length;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={`filter-chip ${active ? 'active' : ''}`}
+              style={{
+                flexShrink: 0,
+                minWidth: 44,
+                fontFamily: 'var(--font-kana)',
+                fontSize: '1rem',
+                padding: '6px 11px',
+              }}
+              onClick={() => {
+                playTapSfx(soundEffects);
+                setWriteIndex(idx);
+                speakJapanese(getKanaChar(item, script), slowSpeech);
+              }}
+            >
+              {getKanaChar(item, script)}
+            </button>
+          );
+        })}
+      </div>
 
       <div className="study-card">
         <div
@@ -777,7 +814,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            marginBottom: 14,
+            marginBottom: 12,
           }}
         >
           <button
@@ -800,7 +837,11 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
               </span>
             </div>
             <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-              {currentWriteItem.zhuyinHint}
+              {currentWriteItem.zhuyinHint} · 漢字由來「
+              {script === 'hiragana'
+                ? currentWriteItem.kanjiOriginHira
+                : currentWriteItem.kanjiOriginKata}
+              」
             </div>
           </div>
 
@@ -817,16 +858,28 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
           </button>
         </div>
 
-        <KanaCanvas character={currentChar} strokeCount={currentStrokes} />
+        <KanaCanvas
+          character={currentChar}
+          strokeCount={currentStrokes}
+          soundEffects={soundEffects}
+        />
 
-        <button
-          type="button"
-          className="audio-pill"
-          style={{ marginTop: 14 }}
-          onClick={() => speakJapanese(currentChar, slowSpeech)}
-        >
-          <Volume2 size={16} /> 聽「{currentChar}」的發音
-        </button>
+        <div className="audio-controls-row" style={{ marginTop: 14, marginBottom: 0 }}>
+          <button
+            type="button"
+            className="audio-pill"
+            onClick={() => speakJapanese(currentChar, false)}
+          >
+            <Volume2 size={16} /> 聽標準發音
+          </button>
+          <button
+            type="button"
+            className="audio-pill slow"
+            onClick={() => speakJapanese(currentChar, true)}
+          >
+            慢速聽清楚
+          </button>
+        </div>
       </div>
     </div>
   );
