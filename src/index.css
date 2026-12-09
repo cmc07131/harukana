@@ -1561,3 +1561,132 @@ button:focus-visible {
 .bloom-anim {
   animation: petalPulse 2.6s ease-in-out infinite;
 }
+
+/* Version History Timeline & Footer Credit */
+.version-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.version-entry {
+  position: relative;
+  padding-left: 16px;
+  border-left: 2px solid var(--border-strong);
+}
+
+.version-entry.latest {
+  border-left-color: var(--sakura);
+}
+
+.version-entry::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg-washi);
+  border: 2px solid var(--border-strong);
+}
+
+.version-entry.latest::before {
+  background: var(--sakura);
+  border-color: var(--sakura);
+}
+
+.version-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.version-tag {
+  font-family: var(--font-latin);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+}
+
+.version-entry.latest .version-tag {
+  background: var(--sakura-soft);
+  color: var(--sakura-deep);
+}
+
+.version-date {
+  font-family: var(--font-latin);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.version-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0 0 4px;
+}
+
+.version-bullets {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.version-bullets li + li {
+  margin-top: 2px;
+}
+
+.app-footer {
+  margin-top: 26px;
+  padding: 14px 8px 6px;
+  border-top: 1px solid var(--border-hairline);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.footer-credit {
+  font-family: var(--font-latin);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  letter-spacing: 0.02em;
+}
+
+.footer-credit strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.footer-version-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-latin);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  transition: transform 0.14s ease, color 0.14s ease;
+}
+
+.footer-version-btn:active {
+  transform: scale(0.95);
+  color: var(--sakura-deep);
+}
+

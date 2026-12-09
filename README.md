@@ -34,3 +34,14 @@ npm run dev
 1. 登入 [Vercel](https://vercel.com/) 並點選 **Add New → Project**。
 2. 匯入 GitHub Repository：`cmc07131/harukana`。
 3. Vercel 會自動偵測為 **Vite** 專案，直接點擊 **Deploy** 即可上線（專案已內建 `vercel.json`）。
+
+## 版本紀錄（Version History）
+
+- **v1.2.0** (2026-12-09)：新增版本紀錄介面與作者署名（Built by Wilson from CMC）；最佳化小螢幕 iPhone 排版細節。
+- **v1.1.0** (2026-12-09)：升級為 270 段自然日語神經語音（標準／慢速假名與全部單字），並加入 KanjiVG 標準筆順寫字教學（跟筆教學、筆順動畫、自由默寫）。
+- **v1.0.0** (2026-12-09)：春假名 HaruKana 首次發布，包含 46 清音與 25 濁音／半濁音學習旅程、五十音圖鑑、趣味小遊戲與春櫻花園進度追蹤。
+
+---
+
+Built by **Wilson from CMC**
+

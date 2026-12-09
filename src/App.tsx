@@ -7,8 +7,10 @@ import {
   Flame,
   Volume2,
   VolumeX,
+  History,
 } from 'lucide-react';
 import type { KanaItem, KanaRow, ScriptMode } from './data/kanaData';
+import { APP_VERSION } from './data/versionHistory';
 import { useProgress } from './hooks/useProgress';
 import { playTapSfx } from './utils/audio';
 import { LearnTab } from './components/LearnTab';
@@ -136,6 +138,30 @@ export function App() {
           />
         )}
       </main>
+
+      {/* Credit & Version Footer */}
+      <footer className="app-footer">
+        <div className="footer-credit">
+          Built by <strong>Wilson from CMC</strong>
+        </div>
+        <button
+          type="button"
+          id="btn-footer-version"
+          className="footer-version-btn"
+          onClick={() => {
+            playTapSfx(soundEffects);
+            setActiveTab('progress');
+            window.setTimeout(() => {
+              document
+                .getElementById('version-history-card')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          }}
+        >
+          <History size={12} />
+          <span>{APP_VERSION} · 版本紀錄</span>
+        </button>
+      </footer>
 
       {/* Bottom Floating iOS Tab Bar */}
       <div className="bottom-nav-wrap">

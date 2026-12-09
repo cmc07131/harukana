@@ -7,6 +7,9 @@ import {
   RotateCcw,
   Sparkles,
   Share,
+  History,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import {
   ALL_SEION_KANA,
@@ -16,6 +19,7 @@ import {
   getKanaChar,
   getKanaKey,
 } from '../data/kanaData';
+import { APP_VERSION, VERSION_HISTORY } from '../data/versionHistory';
 import type { ProgressState, AppSettings } from '../hooks/useProgress';
 import { speakJapanese, playTapSfx } from '../utils/audio';
 
@@ -111,6 +115,7 @@ export const ProgressTab: React.FC<ProgressTabProps> = ({
   onInspectKana,
 }) => {
   const [confirmReset, setConfirmReset] = useState(false);
+  const [showAllVersions, setShowAllVersions] = useState(true);
 
   const hiraMastered = ALL_SEION_KANA.filter(
     (it) => (state.mastery[getKanaKey(it, 'hiragana')] || 0) >= 3
@@ -406,12 +411,72 @@ export const ProgressTab: React.FC<ProgressTabProps> = ({
         </div>
       </div>
 
+      {/* Version History Card */}
+      <section
+        id="version-history-card"
+        className="washi-card"
+        style={{ marginTop: 16 }}
+        aria-label="版本紀錄"
+      >
+        <button
+          type="button"
+          style={{
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 8,
+          }}
+          onClick={() => {
+            playTapSfx(state.settings.soundEffects);
+            setShowAllVersions((v) => !v);
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+            <History size={16} color="var(--sakura-deep)" />
+            <span style={{ fontSize: '0.92rem', fontWeight: 700 }}>
+              版本紀錄（{APP_VERSION}）
+            </span>
+          </div>
+          {showAllVersions ? (
+            <ChevronUp size={18} color="var(--ink-muted)" />
+          ) : (
+            <ChevronDown size={18} color="var(--ink-muted)" />
+          )}
+        </button>
+
+        {showAllVersions && (
+          <div className="version-list">
+            {VERSION_HISTORY.map((rel, idx) => (
+              <div
+                key={rel.version}
+                className={`version-entry ${idx === 0 ? 'latest' : ''}`}
+              >
+                <div className="version-header">
+                  <span className="version-tag">
+                    {rel.version}
+                    {idx === 0 ? ' · 最新' : ''}
+                  </span>
+                  <span className="version-date">{rel.date}</span>
+                </div>
+                <p className="version-title">{rel.title}</p>
+                <ul className="version-bullets">
+                  {rel.highlights.map((h, i) => (
+                    <li key={i}>{h}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       <p
         style={{
           textAlign: 'center',
           fontSize: '0.72rem',
           color: 'var(--ink-muted)',
-          margin: '16px 0 4px',
+          margin: '14px 0 0',
         }}
       >
         日語發音採用自然人聲語音 · 筆順資料來源 KanjiVG（CC BY-SA 3.0）
